@@ -1,4 +1,4 @@
-(ns aoc-one.core
+(ns aoc-two
   (:require [clojure.string :as str]))
 
 (def datapath "data/one.txt")
