@@ -5,12 +5,12 @@
 ;; with the same length as pattern
 ;; either returning a new or the same pattern if it matches
 ;; or nil if it doesn't
-(defn compare-one [patt str]
+(defn compare-one [patt bcode]
   (loop [new-pattern []
          cur-ch (first patt)
          rest-pattern (rest patt)
-         cur-string (first str)
-         rest-str (rest str)]
+         cur-string (first bcode)
+         rest-str (rest bcode)]
     (cond (or (nil? cur-ch) (nil? cur-string))
           new-pattern ;; we've matched the entire string
           (and (not= cur-ch \?) (not= cur-string \?) (not= cur-ch cur-string))
@@ -32,9 +32,9 @@
   ;;if we have a ? and a ? match, and if we have a ch and a ? match
   ;;)
 
-(defn compare-all [patt str]
+(defn compare-all [patt bcode]
   (loop [p patt
-         s str]
+         s bcode]
     (cond (nil? p) nil
           (empty? s) p
           :else
@@ -56,10 +56,17 @@
        slurp
        str/split-lines
        ;distinct
-       (remove empty?)
+       (remove str/blank?)
        ; (take 100)
        (map test-patterns)
        (reduce +)))
+
+(comment
+  (->> "data/four.txt"
+       slurp
+       str/split-lines
+       str/join
+       test-patterns))
 
 (comment
   (let [test-data (seq "?gbrgbrgb")
